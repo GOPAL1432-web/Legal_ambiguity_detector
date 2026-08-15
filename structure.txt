@@ -1,0 +1,82 @@
+legal_ambiguity_detector/
+│
+├── app.py
+├── train_model.py
+├── predict.py
+├── requirements.txt
+├── README.md
+├── model.pkl
+├── vectorizer.pkl
+│
+├── dataset/
+│   ├── legal_dataset.csv
+│   ├── ambiguity_dataset.csv
+│   └── test_data.csv
+│
+├── uploads/
+│   ├── sample.pdf
+│   ├── sample.docx
+│   └── sample.txt
+│
+├── templates/
+│   ├── index.html
+│   ├── upload.html
+│   ├── result.html
+│   └── report.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   │
+│   ├── js/
+│   │   └── script.js
+│   │
+│   └── images/
+│       └── logo.png
+│
+├── preprocessing/
+│   ├── clean_text.py
+│   ├── tokenizer.py
+│   ├── lemmatizer.py
+│   └── stopwords_removal.py
+│
+├── document_processing/
+│   ├── pdf_reader.py
+│   ├── docx_reader.py
+│   ├── txt_reader.py
+│   └── text_extractor.py
+│
+├── nlp_modules/
+│   ├── pos_tagging.py
+│   ├── rule_based_tagger.py
+│   ├── lexical_ambiguity.py
+│   ├── syntactic_ambiguity.py
+│   ├── wordnet_analysis.py
+│   ├── polysemous_analysis.py
+│   ├── ner_module.py
+│   └── wsd_module.py
+│
+├── feature_extraction/
+│   ├── bow.py
+│   ├── tfidf.py
+│   └── feature_importance.py
+│
+├── ml_models/
+│   ├── logistic_regression.py
+│   ├── naive_bayes.py
+│   ├── svm_model.py
+│   └── predict_model.py
+│
+├── reports/
+│   ├── generate_report.py
+│   └── saved_reports/
+│
+├── utils/
+│   ├── helper.py
+│   ├── constants.py
+│   └── config.py
+│
+└── notebooks/
+    ├── dataset_creation.ipynb
+    ├── tfidf_testing.ipynb
+    └── model_training.ipynb

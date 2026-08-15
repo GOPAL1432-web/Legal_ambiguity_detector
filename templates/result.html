@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Result</title>
+    <style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f6f9;
+        padding:20px;
+    }
+
+    .container{
+        max-width:1000px;
+        margin:auto;
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 0 15px rgba(0,0,0,0.15);
+    }
+
+    h1{
+        text-align:center;
+        color:#2a5298;
+    }
+
+    h2{
+        color:#1e3c72;
+        border-bottom:2px solid #ddd;
+        padding-bottom:5px;
+    }
+
+    ul{
+        list-style:none;
+        padding:0;
+    }
+
+    li{
+        background:#eef3ff;
+        margin:5px 0;
+        padding:8px;
+        border-radius:5px;
+    }
+
+    .score{
+        font-size:24px;
+        font-weight:bold;
+        color:green;
+    }
+
+    .download-btn{
+        display:inline-block;
+        text-decoration:none;
+        background:#2a5298;
+        color:white;
+        padding:10px 20px;
+        border-radius:6px;
+    }
+
+    .download-btn:hover{
+        background:#1e3c72;
+    }
+
+    .highlight-box{
+        background:#fff8dc;
+        padding:15px;
+        border-radius:8px;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{result}}</h1>
+        <hr>
+        <h2>Ambiguous Words</h2>
+        <ul>
+            {% for word in ambiguous_words %}
+            <li>{{word}}</li>
+        {% endfor %}
+    </ul>
+    <h2>Named Entities</h2>
+    <ul>
+        {% for entity in entities %}
+            <li>{{entity.text}}-{{entity.label}}</li>
+        {% endfor %}
+    </ul>
+    <!-- <hr>
+
+<h2>POS Tags</h2>
+
+<table border="1">
+    <tr>
+        <th>Word</th>
+        <th>POS Tag</th>
+    </tr>
+
+    {% for word, tag in pos_tags %}
+    <tr>
+        <td>{{ word }}</td>
+        <td>{{ tag }}</td>
+    </tr>
+    {% endfor %}
+</table> -->
+<!-- <h2>WordNet Analysis</h2>
+
+{% for item in wordnet_results %}
+
+<p>
+<b>Word:</b> {{ item.word }}
+</p>
+
+<p>
+<b>Synonyms:</b>
+{{ item.synonyms }}
+</p>
+
+<p>
+<b>Antonyms:</b>
+{{ item.antonyms }}
+</p>
+<hr>
+
+{% endfor %} -->
+    <hr>
+    <h2>Highlighted Text</h2>
+    <div class="highlight-box">
+        {{ text|safe }}
+    </div>
+
+    <h2>Report</h2>
+    <a href="/download-report" class="download-btn">
+        Download PDF Report
+    </a>
+
+    <h2>Confidence Score</h2>
+    <p class="score">{{ confidence }}%</p>
+
+    </div>
+    
+</body>
+</html>
